@@ -4,7 +4,7 @@
     box-sizing: border-box;
 }
 
-html,body {
+html, body {
     height: 100%;
     overflow: hidden;
 }
@@ -13,178 +13,112 @@ body {
     margin: 0;
     padding: 0;
     font-weight: 400;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 1rem;
     line-height: 1.58;
-    color: #333;
+    color: #fff;
+    background: linear-gradient(-45deg, #0d0d0d, #1a1a1a, #000, #262626);
+    background-size: 400% 400%;
+    animation: darkGradientBG 15s ease infinite;
     height: 100%;
-
-    /* ==== Dynamic Colorful Chat-Themed Background START ==== */
-    background: linear-gradient(270deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb, #84fab0, #8fd3f4);
-    background-size: 1200% 1200%;
-    animation: gradientFlow 25s ease infinite;
-    position: relative;
-    overflow: hidden;
 }
 
-/* Animated gradient colors */
-@keyframes gradientFlow {
+/* 🔥 Dark gradient animation */
+@keyframes darkGradientBG {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
 }
 
-/* Floating bubble glow effect */
-body::before, body::after {
-    content: "";
-    position: absolute;
-    width: 300%;
-    height: 300%;
-    top: -100%;
-    left: -100%;
-    background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08) 10%, transparent 40%),
-    radial-gradient(circle at 80% 40%, rgba(255,255,255,0.06) 8%, transparent 40%),
-    radial-gradient(circle at 30% 70%, rgba(255,255,255,0.1) 12%, transparent 40%),
-    radial-gradient(circle at 70% 80%, rgba(255,255,255,0.07) 10%, transparent 40%);
-    background-size: 400px 400px;
-    animation: floatBubbles 60s linear infinite;
-    z-index: -2;
-}
+.clearfix:after { display: block; content: ""; clear: both; }
+.hidden { display: none; }
 
-body::after {
-    animation-direction: reverse;
-    opacity: 0.7;
-}
-
-@keyframes floatBubbles {
-    0% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-10%) rotate(180deg); }
-    100% { transform: translateY(0) rotate(360deg); }
-}
-
-/* ==== Floating Chat Icon Elements ==== */
-.chat-icons {
-    position: fixed;
-    top: 0;
-    left: 0;
+.form-control, input {
     width: 100%;
-    height: 100%;
-    pointer-events: none; /* don’t block UI clicks */
-    z-index: -1;
-    overflow: hidden;
-}
-
-.chat-icons span {
-    position: absolute;
-    font-size: 2rem;
-    opacity: 0.15;
-    color: #fff;
-    animation: floatIcons linear infinite;
-}
-
-/* Icon floating animation */
-@keyframes floatIcons {
-    0% { transform: translateY(100vh) scale(0.8) rotate(0deg); opacity: 0.2; }
-    50% { opacity: 0.35; }
-    100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
-}
-
-/* Different speeds and positions for variety */
-.chat-icons span:nth-child(1) { left: 10%; animation-duration: 18s; }
-.chat-icons span:nth-child(2) { left: 30%; animation-duration: 22s; font-size: 2.5rem; }
-.chat-icons span:nth-child(3) { left: 50%; animation-duration: 20s; font-size: 1.8rem; }
-.chat-icons span:nth-child(4) { left: 70%; animation-duration: 25s; font-size: 2.2rem; }
-.chat-icons span:nth-child(5) { left: 85%; animation-duration: 19s; font-size: 2rem; }
-/* ==== Dynamic Colorful Chat-Themed Background END ==== */
-
-
-.clearfix:after {
-    display: block;
-    content: "";
-    clear: both;
-}
-
-.hidden {
-    display: none;
-}
-
-.form-control {
-    width: 100%;
-    min-height: 38px;
+    min-height: 40px;
     font-size: 15px;
-    border: 1px solid #c8c8c8;
+    border: 1px solid #444;
+    background: #111;
+    color: #fff;
+    border-radius: 6px;
+    padding-left: 12px;
+    transition: all 0.3s ease;
 }
 
-.form-group {
-    margin-bottom: 15px;
-}
-
-input {
-    padding-left: 10px;
+.form-control:focus, input:focus {
+    border-color: #6db33f;
+    box-shadow: 0 0 8px rgba(109, 179, 63, 0.6);
     outline: none;
 }
+
+.form-group { margin-bottom: 15px; }
 
 h1, h2, h3, h4, h5, h6 {
     margin-top: 20px;
     margin-bottom: 20px;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 1px;
 }
 
-h1 {
-    font-size: 1.7em;
-}
+h1 { font-size: 1.8em; }
 
-a {
-    color: #6db33f;
-}
+a { color: #6db33f; }
 
 button {
-    box-shadow: none;
-    border: 1px solid transparent;
-    font-size: 14px;
+    border: none;
+    font-size: 15px;
     outline: none;
-    line-height: 100%;
-    white-space: nowrap;
-    vertical-align: middle;
-    padding: 0.6rem 1rem;
-    border-radius: 2px;
-    transition: all 0.2s ease-in-out;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
     cursor: pointer;
-    min-height: 38px;
+    min-height: 40px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
 }
 
 button.default {
-    background-color: #e8e8e8;
-    color: #333;
-    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.12);
+    background-color: #333;
+    color: #fff;
+}
+button.default:hover {
+    background-color: #444;
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
 }
 
 button.primary {
-    background-color: #6db33f;
-    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.12);
+    background: linear-gradient(135deg, #6db33f, #4b8e2d);
     color: #fff;
+}
+button.primary:hover {
+    background: linear-gradient(135deg, #79c748, #5fa736);
+    box-shadow: 0 0 12px rgba(109,179,63,0.7);
 }
 
 button.accent {
-    background-color: #6db33f;
-    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.12);
+    background: linear-gradient(135deg, #ff7043, #e64a19);
     color: #fff;
 }
-
-#username-page {
-    text-align: center;
+button.accent:hover {
+    background: linear-gradient(135deg, #ff8a65, #f4511e);
+    box-shadow: 0 0 12px rgba(255,112,67,0.6);
 }
 
+/* ===== Username Page ===== */
+#username-page { text-align: center; color: #fff; }
+
 .username-page-container {
-    background: #fff;
-    box-shadow: 0 1px 11px rgba(0, 0, 0, 0.27);
-    border-radius: 2px;
+    background: rgba(20, 20, 20, 0.9);
+    box-shadow: 0 4px 25px rgba(0,0,0,0.8);
+    border-radius: 10px;
     width: 100%;
     max-width: 500px;
     display: inline-block;
     margin-top: 42px;
     vertical-align: middle;
     position: relative;
-    padding: 35px 55px 35px;
+    padding: 35px 55px;
     min-height: 250px;
     position: absolute;
     top: 50%;
@@ -192,173 +126,147 @@ button.accent {
     right: 0;
     margin: 0 auto;
     margin-top: -160px;
+    color: #fff;
 }
 
-.username-page-container .username-submit {
-    margin-top: 10px;
-}
+.username-page-container .username-submit { margin-top: 15px; }
 
-
-#chat-page {
-    position: relative;
-    height: 100%;
-}
+/* ===== Chat Page ===== */
+#chat-page { position: relative; height: 100%; color: #fff; }
 
 .chat-container {
     max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
-    background-color: #fff;
-    box-shadow: 0 1px 11px rgba(0, 0, 0, 0.27);
-    margin-top: 30px;
+    margin: 30px auto;
+    background: rgba(20, 20, 20, 0.9);
+    box-shadow: 0 4px 25px rgba(0,0,0,0.8);
     height: calc(100% - 60px);
     max-height: 600px;
     position: relative;
+    border-radius: 12px;
+    padding-top: 5px;
+    color: #fff;
 }
 
 #chat-page ul {
     list-style-type: none;
-    background-color: #FFF;
+    background-color: transparent;
     margin: 0;
-    overflow: auto;
-    overflow-y: scroll;
-    padding: 0 20px 0px 20px;
+    overflow-y: auto;
+    padding: 0 20px;
     height: calc(100% - 150px);
+    color: #fff;
 }
 
-#chat-page #messageForm {
-    padding: 20px;
+#chat-page #messageForm { padding: 20px; }
+
+/* ✅ Fix Send Button Position */
+#messageForm .input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#messageForm .input-group input {
+    flex: 1;
+    height: 40px;
+    border-radius: 6px;
+}
+
+#messageForm .input-group button {
+    width: 90px;
+    height: 40px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #6db33f, #4b8e2d);
+    color: #fff;
+    font-weight: 600;
+}
+#messageForm .input-group button:hover {
+    background: linear-gradient(135deg, #79c748, #5fa736);
+    box-shadow: 0 0 10px rgba(109,179,63,0.6);
 }
 
 #chat-page ul li {
-    line-height: 1.5rem;
+    line-height: 1.6rem;
     padding: 10px 20px;
     margin: 0;
-    border-bottom: 1px solid #f4f4f4;
+    border-bottom: 1px solid #333;
+    color: #fff;
+    transition: background 0.3s;
+}
+#chat-page ul li:hover {
+    background: rgba(255,255,255,0.05);
+    border-radius: 6px;
 }
 
-#chat-page ul li p {
-    margin: 0;
-}
-
-#chat-page .event-message {
-    width: 100%;
-    text-align: center;
-    clear: both;
-}
-
-#chat-page .event-message p {
-    color: #777;
-    font-size: 14px;
-    word-wrap: break-word;
-}
+#chat-page ul li p { margin: 0; color: #ddd; }
+#chat-page .event-message { width: 100%; text-align: center; clear: both; }
+#chat-page .event-message p { color: #aaa; font-size: 14px; word-wrap: break-word; }
 
 #chat-page .chat-message {
     padding-left: 68px;
     position: relative;
+    color: #fff;
 }
 
-#chat-page .chat-message i {
+/* 🔹 Different Avatar Colors for Users */
+.chat-message i {
     position: absolute;
     width: 42px;
     height: 42px;
-    overflow: hidden;
     left: 10px;
     display: inline-block;
-    vertical-align: middle;
     font-size: 18px;
     line-height: 42px;
     color: #fff;
     text-align: center;
     border-radius: 50%;
-    font-style: normal;
     text-transform: uppercase;
+    font-style: normal;
+    box-shadow: 0 0 8px rgba(255,255,255,0.2);
 }
 
-#chat-page .chat-message span {
-    color: #333;
-    font-weight: 600;
-}
+/* Example user colors using classes */
+.chat-message i.user-1 { background: linear-gradient(135deg, #6db33f, #4b8e2d); }
+.chat-message i.user-2 { background: linear-gradient(135deg, #ff7043, #e64a19); }
+.chat-message i.user-3 { background: linear-gradient(135deg, #2196f3, #0d47a1); }
+.chat-message i.user-4 { background: linear-gradient(135deg, #9c27b0, #6a1b9a); }
+.chat-message i.user-5 { background: linear-gradient(135deg, #ffeb3b, #fbc02d); }
 
-#chat-page .chat-message p {
-    color: #43464b;
-}
-
-#messageForm .input-group input {
-    float: left;
-    width: calc(100% - 85px);
-}
-
-#messageForm .input-group button {
-    float: left;
-    width: 80px;
-    height: 38px;
-    margin-left: 5px;
-}
+#chat-page .chat-message span { color: #6db33f; font-weight: 600; }
+#chat-page .chat-message p { color: #eee; }
 
 .chat-header {
     text-align: center;
     padding: 15px;
-    border-bottom: 1px solid #ececec;
+    border-bottom: 1px solid #333;
+    color: #fff;
 }
-
 .chat-header h2 {
     margin: 0;
-    font-weight: 500;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 1.3em;
 }
 
 .connecting {
     padding-top: 5px;
     text-align: center;
-    color: #777;
+    color: #bbb;
     position: absolute;
     top: 65px;
     width: 100%;
 }
 
-
+/* Responsive */
 @media screen and (max-width: 730px) {
-
-    .chat-container {
-        margin-left: 10px;
-        margin-right: 10px;
-        margin-top: 10px;
-    }
+    .chat-container { margin-left: 10px; margin-right: 10px; margin-top: 10px; }
 }
 
 @media screen and (max-width: 480px) {
-    .chat-container {
-        height: calc(100% - 30px);
-    }
-
-    .username-page-container {
-        width: auto;
-        margin-left: 15px;
-        margin-right: 15px;
-        padding: 25px;
-    }
-
-    #chat-page ul {
-        height: calc(100% - 120px);
-    }
-
-    #messageForm .input-group button {
-        width: 65px;
-    }
-
-    #messageForm .input-group input {
-        width: calc(100% - 70px);
-    }
-
-    .chat-header {
-        padding: 10px;
-    }
-
-    .connecting {
-        top: 60px;
-    }
-
-    .chat-header h2 {
-        font-size: 1.1em;
-    }
+    .chat-container { height: calc(100% - 30px); }
+    .username-page-container { width: auto; margin: 0 15px; padding: 25px; }
+    #chat-page ul { height: calc(100% - 120px); }
+    #messageForm .input-group button { width: 70px; }
+    #messageForm .input-group input { width: calc(100% - 75px); }
+    .chat-header h2 { font-size: 1.1em; }
 }
