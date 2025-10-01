@@ -7,6 +7,15 @@ var messageForm = document.querySelector('#messageForm');
 var messageInput = document.querySelector('#message');
 var messageArea = document.querySelector('#messageArea');
 var connectingElement = document.querySelector('.connecting');
+var nameInput = document.querySelector('#name');
+
+// ✅ Inline error message below username input
+var errorMessage = document.createElement('div');
+errorMessage.style.color = '#ff4d4f';
+errorMessage.style.fontSize = '0.9rem';
+errorMessage.style.marginTop = '8px';
+errorMessage.style.textAlign = 'center';
+nameInput.parentNode.appendChild(errorMessage);
 
 var stompClient = null;
 var username = null;
@@ -17,20 +26,27 @@ var colors = [
 ];
 
 function connect(event) {
-    username = document.querySelector('#name').value.trim();
+    username = nameInput.value.trim();
 
-    if(username) {
-        usernamePage.classList.add('hidden');
-        chatPage.classList.remove('hidden');
+    // Clear previous error
+    errorMessage.textContent = '';
 
-        var socket = new SockJS('/ws');
-        stompClient = Stomp.over(socket);
-
-        stompClient.connect({}, onConnected, onError);
+    if (!username) {
+        errorMessage.textContent = "Please enter a username!";
+        event.preventDefault();
+        return;
     }
+
+    usernamePage.classList.add('hidden');
+    chatPage.classList.remove('hidden');
+
+    var socket = new SockJS('/ws');
+    stompClient = Stomp.over(socket);
+
+    stompClient.connect({}, onConnected, onError);
+
     event.preventDefault();
 }
-
 
 function onConnected() {
     // Subscribe to the Public Topic
@@ -40,17 +56,15 @@ function onConnected() {
     stompClient.send("/app/chat.addUser",
         {},
         JSON.stringify({sender: username, type: 'JOIN'})
-    )
+    );
 
     connectingElement.classList.add('hidden');
 }
-
 
 function onError(error) {
     connectingElement.textContent = 'Could not connect to WebSocket server. Please refresh this page to try again!';
     connectingElement.style.color = 'red';
 }
-
 
 function sendMessage(event) {
     var messageContent = messageInput.value.trim();
@@ -66,9 +80,16 @@ function sendMessage(event) {
     event.preventDefault();
 }
 
-
 function onMessageReceived(payload) {
     var message = JSON.parse(payload.body);
+
+    // ✅ Handle duplicate username message from server
+    if(message.type === 'USERNAME_TAKEN') {
+        errorMessage.textContent = "Username already taken! Please choose another one.";
+        usernamePage.classList.remove('hidden');
+        chatPage.classList.add('hidden');
+        return;
+    }
 
     var messageElement = document.createElement('li');
 
@@ -104,7 +125,6 @@ function onMessageReceived(payload) {
     messageArea.scrollTop = messageArea.scrollHeight;
 }
 
-
 function getAvatarColor(messageSender) {
     var hash = 0;
     for (var i = 0; i < messageSender.length; i++) {
@@ -114,5 +134,5 @@ function getAvatarColor(messageSender) {
     return colors[index];
 }
 
-usernameForm.addEventListener('submit', connect, true)
-messageForm.addEventListener('submit', sendMessage, true)
+usernameForm.addEventListener('submit', connect, true);
+messageForm.addEventListener('submit', sendMessage, true);
